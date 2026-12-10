@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Casita · propuesta 2</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  :root {
+    --cal: #f4f2ee;        /* pared encalada */
+    --tinta: #23272b;      /* carpintería antracita */
+    --gris: #6b6f73;
+    --linea: #dcd8d1;
+    --guia: #e8600f;       /* el naranja de la guía que se alinea en la obra */
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--cal); color: var(--tinta);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.35rem; margin: 4px 0 2px; }
+  .sub { color: var(--gris); margin: 0 0 14px; font-size: .95rem; }
+  .plantas { display: flex; border: 1px solid var(--tinta); border-radius: 8px; overflow: hidden; }
+  .plantas button {
+    flex: 1; padding: 10px 4px; border: 0; background: transparent; color: var(--tinta);
+    font: inherit; font-size: .95rem; cursor: pointer;
+  }
+  .plantas button + button { border-left: 1px solid var(--tinta); }
+  .plantas button[aria-pressed="true"] { background: var(--tinta); color: var(--cal); }
+  model-viewer {
+    width: 100%; height: 62vh; min-height: 340px; margin-top: 12px;
+    background: #e9e6e0; border-radius: 8px; --poster-color: #e9e6e0;
+  }
+  .ra {
+    display: block; width: 100%; margin-top: 12px; padding: 14px; border: 0; border-radius: 8px;
+    background: var(--guia); color: #fff; font: inherit; font-weight: 600; font-size: 1.05rem; cursor: pointer;
+  }
+  .que { margin: 8px 0 0; color: var(--gris); font-size: .9rem; }
+  h2 { font-size: 1.05rem; margin: 28px 0 6px; }
+  ol, ul { padding-left: 1.2em; margin: 0; }
+  li { margin: 6px 0; }
+  .guia { color: var(--guia); font-weight: 600; }
+  .nota { border-top: 1px solid var(--linea); margin-top: 28px; padding-top: 12px; color: var(--gris); font-size: .88rem; }
+  .sin-ra { display: none; margin-top: 8px; font-size: .9rem; color: var(--gris); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Casita · propuesta 2</h1>
+  <p class="sub">Modelo 3D de la reforma. Con el móvil dentro del almacén puedes verla a tamaño real.</p>
+
+  <div class="plantas" role="group" aria-label="Qué ver">
+    <button data-v="planta-baja" aria-pressed="true">Planta baja</button>
+    <button data-v="planta-alta" aria-pressed="false">Planta alta</button>
+    <button data-v="maqueta" aria-pressed="false">Maqueta</button>
+  </div>
+
+  <model-viewer id="visor" src="modelos/planta-baja.glb" ios-src="modelos/planta-baja.usdz"
+    alt="Modelo 3D de la planta baja" camera-controls touch-action="pan-y" shadow-intensity="0.6"
+    exposure="1.05" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed"
+    camera-orbit="200deg 55deg auto" interaction-prompt="none">
+    <button slot="ar-button" class="ra" id="boton-ra">Ver en el almacén, a tamaño real</button>
+  </model-viewer>
+  <p class="que" id="que"></p>
+  <p class="sin-ra" id="sin-ra">Este navegador no abre la realidad aumentada. En el iPhone, abre la página con Safari.</p>
+
+  <h2>Cómo encajarla en el almacén</h2>
+  <ol>
+    <li>Entra en el almacén por la puerta de la calle y ponte en el centro, de espaldas a ella.</li>
+    <li>Pulsa el botón naranja y apunta al suelo hasta que aparezca la casa.</li>
+    <li>En el suelo verás una <span class="guia">línea naranja</span>: es el contorno interior de los muros del almacén, con un poste en cada esquina.</li>
+    <li>Arrastra la casa con un dedo y gírala con dos hasta que la línea naranja quede pegada a los muros de verdad. Empieza por el lado de la fachada de la calle, que es el que aparece más cerca de ti.</li>
+    <li>Camina despacio. Si se desplaza, vuelve a la puerta y corrígela.</li>
+  </ol>
+
+  <h2>Qué es cada cosa</h2>
+  <ul>
+    <li><b>Planta baja</b>: salón, cocina, baño y escalera, con el techo de vigas. A tamaño real.</li>
+    <li><b>Planta alta</b>: dormitorio, baño, lavadero y despacho, bajada al suelo para recorrerla sin subir. A tamaño real.</li>
+    <li><b>Maqueta</b>: la casa entera con el patio y el porche. Puedes cambiarle el tamaño con los dedos.</li>
+  </ul>
+
+  <p class="nota">Las alturas (techo de planta baja a 3,00 m, alero a 6,50 m y cumbrera a 8,00 m) y el grosor de los muros son supuestos hasta tener las medidas de la arquitecta. Los muebles son orientativos.</p>
+</main>
+<script>
+  const visor = document.getElementById("visor");
+  const que = document.getElementById("que");
+  const textos = {
+    "planta-baja": ["Modelo 3D de la planta baja", "A tamaño real (1:1). No se puede escalar.", "fixed"],
+    "planta-alta": ["Modelo 3D de la planta alta", "A tamaño real (1:1), bajada al nivel del suelo.", "fixed"],
+    "maqueta": ["Maqueta de la casa completa con el patio", "Maqueta: se puede escalar con los dedos.", "auto"],
+  };
+  function elegir(v) {
+    const [alt, texto, escala] = textos[v];
+    visor.src = `modelos/${v}.glb`;
+    visor.iosSrc = `modelos/${v}.usdz`;
+    visor.alt = alt;
+    visor.arScale = escala;
+    que.textContent = texto;
+    document.querySelectorAll(".plantas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+  }
+  document.querySelectorAll(".plantas button").forEach(b => b.addEventListener("click", () => elegir(b.dataset.v)));
+  elegir("planta-baja");
+  visor.addEventListener("load", () => {
+    document.getElementById("sin-ra").style.display = visor.canActivateAR ? "none" : "block";
+  });
+</script>
+</body>
+</html>
