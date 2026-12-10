@@ -45,6 +45,15 @@
   .guia { color: var(--guia); font-weight: 600; }
   .nota { border-top: 1px solid var(--linea); margin-top: 28px; padding-top: 12px; color: var(--gris); font-size: .88rem; }
   .sin-ra { display: none; margin-top: 8px; font-size: .9rem; color: var(--gris); }
+  .modo { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: .92rem; }
+  .modo .plantas { flex: 1; }
+  .modo .plantas button { padding: 7px 4px; font-size: .9rem; }
+  .pruebas { display: flex; gap: 12px; margin-top: 10px; }
+  .pruebas a { flex: 1; text-align: center; color: var(--tinta); text-decoration: none; font-weight: 600; }
+  .pruebas img { display: block; width: 100%; border: 2px solid var(--guia); border-radius: 6px; margin-bottom: 4px; }
+  .encajo { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; }
+  .aviso { color: var(--guia); font-size: .9rem; margin: 6px 0 0; }
+  a { color: var(--tinta); }
 </style>
 </head>
 <body>
@@ -64,16 +73,46 @@
     camera-orbit="200deg 55deg auto" interaction-prompt="none">
     <button slot="ar-button" class="ra" id="boton-ra">Ver en el almacén, a tamaño real</button>
   </model-viewer>
+  <div class="modo" id="modo">
+    <span>Colocar:</span>
+    <div class="plantas" role="group" aria-label="Cómo colocarla">
+      <button data-m="folio" aria-pressed="true">Sobre el folio</button>
+      <button data-m="mano" aria-pressed="false">A mano</button>
+    </div>
+  </div>
+  <p class="aviso" id="aviso" hidden>Antes de usar el folio, haz la prueba de abajo en casa.</p>
   <p class="que" id="que"></p>
   <p class="sin-ra" id="sin-ra">Este navegador no abre la realidad aumentada. En el iPhone, abre la página con Safari.</p>
 
-  <h2>Cómo encajarla en el almacén</h2>
+  <h2>Colocarla con el folio</h2>
+  <p>Imprime <a href="marcador.pdf">este folio</a> (A4 horizontal, al 100 %). El iPhone lo reconoce y pone la casa en su sitio él solo: no hay que arrastrarla y da igual lo que haya por el suelo.</p>
+
+  <h2>1. Prueba en casa (una sola vez)</h2>
+  <p>Deja el folio impreso sobre una mesa o el suelo. Abre la prueba 1 desde el iPhone y apunta al folio: debe salir un <span class="guia">marco naranja</span> justo sobre el borde del dibujo y un palito naranja en la punta de la flecha. Si no sale o sale en otro sitio, cierra y prueba la 2.</p>
+  <div class="pruebas">
+    <a rel="ar" href="modelos/prueba-cm.usdz"><img src="folio.png" alt="">Prueba 1</a>
+    <a rel="ar" href="modelos/prueba-m.usdz"><img src="folio.png" alt="">Prueba 2</a>
+  </div>
+  <div class="encajo" role="radiogroup" aria-label="Qué prueba encajó">
+    <span>¿Cuál encajó?</span>
+    <label><input type="radio" name="encajo" value="cm"> La 1</label>
+    <label><input type="radio" name="encajo" value="m"> La 2</label>
+    <label><input type="radio" name="encajo" value=""> Ninguna</label>
+  </div>
+  <p class="que">Si el marco sale girado o ninguna encaja, dímelo y lo corrijo. Mientras tanto, usa «A mano».</p>
+
+  <h2>2. En el almacén</h2>
   <ol>
-    <li>Entra en el almacén por la puerta de la calle y ponte en el centro, de espaldas a ella.</li>
-    <li>Pulsa el botón naranja y apunta al suelo hasta que aparezca la casa.</li>
-    <li>En el suelo verás una <span class="guia">línea naranja</span>: es el contorno interior de los muros del almacén, con un poste en cada esquina.</li>
-    <li>Arrastra la casa con un dedo y gírala con dos hasta que la línea naranja quede pegada a los muros de verdad. Empieza por el lado de la fachada de la calle, que es el que aparece más cerca de ti.</li>
-    <li>Camina despacio. Si se desplaza, vuelve a la puerta y corrígela.</li>
+    <li>Pon el folio en el suelo, plano, con la flecha apuntando al fondo (hacia el patio). Su centro va a <b>1,50 m</b> de la fachada, medido desde la cara de dentro, y a <b>2,97 m</b> de la pared izquierda mirando desde la calle. Sujétalo con cinta para que no se mueva.</li>
+    <li>Elige planta, deja «Sobre el folio» y pulsa el botón naranja.</li>
+    <li>Apunta al folio desde un metro, sin taparlo, hasta que aparezca la casa. Luego puedes caminar.</li>
+    <li>La <span class="guia">línea naranja</span> del suelo es el contorno interior de los muros. Si al alejarte se desvía, vuelve a mirar el folio unos segundos y se recoloca.</li>
+  </ol>
+
+  <h2>A mano (sin folio)</h2>
+  <ol>
+    <li>Elige «A mano», ponte en el centro del almacén de espaldas a la puerta, pulsa el botón y apunta al suelo despejado.</li>
+    <li>Arrastra la casa con un dedo y gírala con dos hasta que la <span class="guia">línea naranja</span> quede pegada a los muros.</li>
   </ol>
 
   <h2>Qué es cada cosa</h2>
@@ -93,16 +132,34 @@
     "planta-alta": ["Modelo 3D de la planta alta", "A tamaño real (1:1), bajada al nivel del suelo.", "fixed"],
     "maqueta": ["Maqueta de la casa completa con el patio", "Maqueta: se puede escalar con los dedos.", "auto"],
   };
+  const aviso = document.getElementById("aviso");
+  let actual = "planta-baja", modo = "folio";
+  const unidad = () => localStorage.getItem("casita-folio") || "";
   function elegir(v) {
+    actual = v;
     const [alt, texto, escala] = textos[v];
+    const conFolio = modo === "folio" && v !== "maqueta" && unidad();
+    document.getElementById("modo").hidden = v === "maqueta";
+    aviso.hidden = !(modo === "folio" && v !== "maqueta" && !unidad());
     visor.src = `modelos/${v}.glb`;
-    visor.iosSrc = `modelos/${v}.usdz`;
+    visor.iosSrc = conFolio ? `modelos/${v}-marcador-${unidad()}.usdz` : `modelos/${v}.usdz`;
     visor.alt = alt;
     visor.arScale = escala;
     que.textContent = texto;
-    document.querySelectorAll(".plantas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+    document.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+    document.querySelectorAll("[data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === modo));
   }
-  document.querySelectorAll(".plantas button").forEach(b => b.addEventListener("click", () => elegir(b.dataset.v)));
+  document.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => elegir(b.dataset.v)));
+  document.querySelectorAll("[data-m]").forEach(b => b.addEventListener("click", () => { modo = b.dataset.m; elegir(actual); }));
+  document.querySelectorAll("[name=encajo]").forEach(r => {
+    r.checked = r.value === unidad() && localStorage.getItem("casita-folio") !== null;
+    r.addEventListener("change", () => {
+      localStorage.setItem("casita-folio", r.value);
+      if (!r.value) modo = "mano";
+      elegir(actual);
+    });
+  });
+  if (localStorage.getItem("casita-folio") === "") modo = "mano";
   elegir("planta-baja");
   visor.addEventListener("load", () => {
     document.getElementById("sin-ra").style.display = visor.canActivateAR ? "none" : "block";
