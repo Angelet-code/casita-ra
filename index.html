@@ -120,7 +120,7 @@
 
   <h2>Qué es cada cosa</h2>
   <ul>
-    <li><b>Planta baja</b>: salón, cocina, baño y escalera, con el techo de vigas. A tamaño real.</li>
+    <li><b>Planta baja</b>: salón, cocina, baño y escalera, con el techo de vigas, y detrás el patio con el porche, el trastero y la barbacoa. A tamaño real.</li>
     <li><b>Planta alta</b>: dormitorio, baño, lavadero y despacho, bajada al suelo para recorrerla sin subir. A tamaño real.</li>
     <li><b>Maqueta</b>: la casa entera con el patio y el porche. Puedes cambiarle el tamaño con los dedos.</li>
   </ul>
@@ -135,6 +135,7 @@
     "planta-alta": ["Modelo 3D de la planta alta", "A tamaño real (1:1), bajada al nivel del suelo.", "fixed"],
     "maqueta": ["Maqueta de la casa completa con el patio", "Maqueta: se puede escalar con los dedos.", "auto"],
   };
+  const VER = "?v=3";  // cambia en cada publicación para que el iPhone no use modelos viejos de la caché
   const aviso = document.getElementById("aviso");
   let actual = "planta-baja", modo = "folio";
   const unidad = () => localStorage.getItem("casita-folio") || "";
@@ -144,8 +145,8 @@
     const conFolio = modo === "folio" && v !== "maqueta" && unidad();
     document.getElementById("modo").hidden = v === "maqueta";
     aviso.hidden = !(modo === "folio" && v !== "maqueta" && !unidad());
-    visor.src = `modelos/${v}.glb`;
-    visor.iosSrc = conFolio ? `modelos/${v}-marcador-${unidad()}.usdz` : `modelos/${v}.usdz`;
+    visor.src = `modelos/${v}.glb${VER}`;
+    visor.iosSrc = (conFolio ? `modelos/${v}-marcador-${unidad()}.usdz` : `modelos/${v}.usdz`) + VER;
     visor.alt = alt;
     visor.arScale = escala;
     que.textContent = texto;
