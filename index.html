@@ -54,15 +54,12 @@
   .encajo { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; }
   .aviso { color: var(--guia); font-size: .9rem; margin: 6px 0 0; }
   a { color: var(--tinta); }
-  a.esquinas { text-align: center; text-decoration: none; margin: 0 0 14px; }
 </style>
 </head>
 <body>
 <main>
   <h1>Casita · propuesta 2</h1>
   <p class="sub">Modelo 3D de la reforma. Con el móvil dentro del almacén puedes verla a tamaño real.</p>
-
-  <a class="ra esquinas" href="colocar.html">Colocarla marcando las 4 esquinas del almacén</a>
 
   <div class="plantas" role="group" aria-label="Qué ver">
     <button data-v="planta-baja" aria-pressed="true">Planta baja</button>
@@ -79,13 +76,29 @@
   <div class="modo" id="modo">
     <span>Colocar:</span>
     <div class="plantas" role="group" aria-label="Cómo colocarla">
-      <button data-m="folio" aria-pressed="true">Sobre el folio</button>
-      <button data-m="mano" aria-pressed="false">A mano</button>
+      <button data-m="mano" aria-pressed="true">Con botones</button>
+      <button data-m="folio" aria-pressed="false">Sobre el folio</button>
     </div>
   </div>
   <p class="aviso" id="aviso" hidden>Antes de usar el folio, haz la prueba de abajo en casa.</p>
   <p class="que" id="que"></p>
   <p class="sin-ra" id="sin-ra">Este navegador no abre la realidad aumentada. En el iPhone, abre la página con Safari.</p>
+
+  <h2>Colocarla con los botones</h2>
+  <ol>
+    <li>Ponte junto a la fachada, mirando hacia el fondo, pulsa el botón naranja y apunta al suelo despejado hasta que aparezca la casa.</li>
+    <li>Con un dedo, arrástrala más o menos a su sitio. No hace falta precisión.</li>
+    <li>Dentro de la casa, a 1,2 m de la fachada y a la altura de los ojos, hay un <b>panel de botones</b> mirando hacia ti. Tócalos para afinar:
+      <ul>
+        <li><b>girar</b> 2° o ¼° hacia cada lado (gira sobre el centro de la fachada);</li>
+        <li><b>mover</b> 10 o 2 cm a la izquierda, a la derecha, al fondo o a la calle;</li>
+        <li><b>subir o bajar</b> 10 o 2 cm, para que el suelo de la casa coincida con el real;</li>
+        <li><b>tamaño</b> ±1 %, solo si el almacén no mide lo que dice el plano.</li>
+      </ul>
+    </li>
+    <li>Empieza por girar hasta que la <span class="guia">línea naranja</span> de la fachada quede paralela a la pared real, y luego muévela hasta pegarla. Después mira el fondo y corrige el giro con ¼°.</li>
+  </ol>
+  <p class="que">El panel se mueve con la casa: si lo pierdes de vista, está siempre cerca de la fachada.</p>
 
   <h2>Colocarla con el folio</h2>
   <p>Imprime <a href="marcador.pdf">este folio</a> (A4 horizontal, al 100 %). El iPhone lo reconoce y pone la casa en su sitio él solo: no hay que arrastrarla y da igual lo que haya por el suelo.</p>
@@ -102,7 +115,7 @@
     <label><input type="radio" name="encajo" value="m"> La 2</label>
     <label><input type="radio" name="encajo" value=""> Ninguna</label>
   </div>
-  <p class="que">Si el marco sale girado o ninguna encaja, dímelo y lo corrijo. Mientras tanto, usa «A mano».</p>
+  <p class="que">Si el marco sale girado o ninguna encaja, dímelo y lo corrijo. Mientras tanto, usa «Con botones».</p>
 
   <h2>2. En el almacén</h2>
   <ol>
@@ -110,12 +123,6 @@
     <li>Elige planta, deja «Sobre el folio» y pulsa el botón naranja.</li>
     <li>Apunta al folio desde un metro, sin taparlo, hasta que aparezca la casa. Luego puedes caminar.</li>
     <li>La <span class="guia">línea naranja</span> del suelo es el contorno interior de los muros. Si al alejarte se desvía, vuelve a mirar el folio unos segundos y se recoloca.</li>
-  </ol>
-
-  <h2>A mano (sin folio)</h2>
-  <ol>
-    <li>Elige «A mano», ponte en el centro del almacén de espaldas a la puerta, pulsa el botón y apunta al suelo despejado.</li>
-    <li>Arrastra la casa con un dedo y gírala con dos hasta que la <span class="guia">línea naranja</span> quede pegada a los muros.</li>
   </ol>
 
   <h2>Qué es cada cosa</h2>
@@ -136,7 +143,7 @@
     "maqueta": ["Maqueta de la casa completa con el patio", "Maqueta: se puede escalar con los dedos.", "auto"],
   };
   const aviso = document.getElementById("aviso");
-  let actual = "planta-baja", modo = "folio";
+  let actual = "planta-baja", modo = "mano";
   const unidad = () => localStorage.getItem("casita-folio") || "";
   function elegir(v) {
     actual = v;
@@ -145,7 +152,8 @@
     document.getElementById("modo").hidden = v === "maqueta";
     aviso.hidden = !(modo === "folio" && v !== "maqueta" && !unidad());
     visor.src = `modelos/${v}.glb`;
-    visor.iosSrc = conFolio ? `modelos/${v}-marcador-${unidad()}.usdz` : `modelos/${v}.usdz`;
+    visor.iosSrc = conFolio ? `modelos/${v}-marcador-${unidad()}.usdz`
+      : v === "maqueta" ? "modelos/maqueta.usdz" : `modelos/${v}-ajuste.usdz`;
     visor.alt = alt;
     visor.arScale = escala;
     que.textContent = texto;
