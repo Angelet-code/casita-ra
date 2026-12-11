@@ -305,6 +305,10 @@ renderer.setAnimationLoop((_, frame) => {
   renderer.render(escena, camara);
 });
 
+// si el visor no ofrece la capa de botones (dom-overlay), tocar la pantalla marca la esquina
+renderer.xr.addEventListener("sessionstart", () => {
+  sesion.addEventListener("select", () => { if (!sesion.domOverlayState) $("marcar").click(); });
+});
 // los botones de la capa no deben contar como toque en la escena
 $("capa").addEventListener("beforexrselect", e => e.preventDefault());
 
@@ -371,6 +375,14 @@ async function preparar(detalle) {
     return;
   }
   const ok = await navigator.xr?.isSessionSupported?.("immersive-ar").catch(() => false);
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (!ok && ios) {  // Safari no trae WebXR: HoloWeb abre esta misma página en un App Clip con ARKit
+    empezar.textContent = "Abrir la realidad aumentada";
+    empezar.disabled = false;
+    empezar.onclick = () => { location.href = "https://holoweb.app/launch?url=" + encodeURIComponent(location.href.split("#")[0]); };
+    estado.textContent = "Se abre HoloWeb (un App Clip, no instala nada; necesita iOS 27 o posterior). Pulsa «Abrir» en la tarjeta que aparece.";
+    return;
+  }
   if (ok) {
     empezar.textContent = "Empezar a marcar esquinas";
     empezar.disabled = false;
@@ -378,9 +390,7 @@ async function preparar(detalle) {
     estado.textContent = "";
   } else {
     empezar.textContent = "Realidad aumentada no disponible aquí";
-    estado.textContent = window.CLAVE_LAUNCH
-      ? "Abre esta página en el móvil (iPhone con Safari o Android con Chrome)."
-      : "En el iPhone todavía falta activar Variant Launch. En Android con Chrome ya funciona.";
+    estado.textContent = "Abre esta página en el móvil: iPhone con Safari o Android con Chrome.";
   }
 }
 if (window.CLAVE_LAUNCH) {
