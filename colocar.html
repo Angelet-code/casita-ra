@@ -376,11 +376,9 @@ async function preparar(detalle) {
   }
   const ok = await navigator.xr?.isSessionSupported?.("immersive-ar").catch(() => false);
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  if (!ok && ios) {  // Safari no trae WebXR: HoloWeb abre esta misma página en un App Clip con ARKit
-    empezar.textContent = "Abrir la realidad aumentada";
-    empezar.disabled = false;
-    empezar.onclick = () => { location.href = "https://holoweb.app/launch?url=" + encodeURIComponent(location.href.split("#")[0]); };
-    estado.textContent = "Se abre HoloWeb (un App Clip, no instala nada; necesita iOS 27 o posterior). Pulsa «Abrir» en la tarjeta que aparece.";
+  if (!ok && ios) {
+    empezar.textContent = "Falta activarla en el iPhone";
+    estado.textContent = "Safari no trae esta realidad aumentada. Se abrirá con Variant Launch en cuanto esté su clave en la página.";
     return;
   }
   if (ok) {
