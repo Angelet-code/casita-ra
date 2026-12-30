@@ -125,7 +125,7 @@
     <li><b>Maqueta</b>: la casa entera con el patio y el porche. Puedes cambiarle el tamaño con los dedos.</li>
   </ul>
 
-  <p class="nota">Las alturas (techo de planta baja a 3,00 m, alero a 6,50 m y cumbrera a 8,00 m) y el grosor de los muros son supuestos hasta tener las medidas de la arquitecta. Los muebles son orientativos.</p>
+  <p class="nota">El alero (5,37 m en la calle y 5,33 m en el patio) y la cumbrera (7,63 m) son las alturas interiores que midió la arquitecta. El grosor de los muros exteriores, el de la cubierta y las alturas del patio y el porche son supuestos, y las cerchas actuales no están dibujadas. El techo de la planta baja a 3,00 m es una decisión de diseño. Los muebles son orientativos.</p>
 </main>
 <script>
   const visor = document.getElementById("visor");
@@ -135,7 +135,7 @@
     "planta-alta": ["Modelo 3D de la planta alta", "A tamaño real (1:1), bajada al nivel del suelo.", "fixed"],
     "maqueta": ["Maqueta de la casa completa con el patio", "Maqueta: se puede escalar con los dedos.", "auto"],
   };
-  const VER = "?v=3";  // cambia en cada publicación para que el iPhone no use modelos viejos de la caché
+  const VER = "?v=4";  // cambia en cada publicación para que el iPhone no use modelos viejos de la caché
   const aviso = document.getElementById("aviso");
   let actual = "planta-baja", modo = "folio";
   const unidad = () => localStorage.getItem("casita-folio") || "";

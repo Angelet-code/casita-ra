@@ -193,7 +193,7 @@ draco.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.7/");
 cargador.setDRACOLoader(draco);
 const modelos = {};
 function cargar(v) {
-  modelos[v] ??= cargador.loadAsync(`modelos/${v}.glb`).then(g => g.scene);
+  modelos[v] ??= cargador.loadAsync(`modelos/${v}.glb?v=4`).then(g => g.scene);
   return modelos[v];
 }
 async function ponerPlanta(v) {
